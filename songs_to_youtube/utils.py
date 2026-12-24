@@ -65,7 +65,9 @@ if os.name == "nt":
 
 def files_in_directory(dir_path: str):
     """Generates all the files of the given directory"""
-    file = QDirIterator(dir_path, QDir.AllEntries | QDir.NoDotAndDotDot)
+    # pass nameFilters explicitly, otherwise PySide mistakes the filter flags
+    # for nameFilters on Python 3.11+ (where flags are iterable)
+    file = QDirIterator(dir_path, [], QDir.AllEntries | QDir.NoDotAndDotDot)
     while file.hasNext():
         yield file.next()
 
@@ -74,6 +76,7 @@ def files_in_directory_and_subdirectories(dir_path: str):
     """Generates all the files in the given directory and subdirectories"""
     file = QDirIterator(
         dir_path,
+        [],
         QDir.AllEntries | QDir.NoDotAndDotDot,
         QDirIterator.Subdirectories | QDirIterator.FollowSymlinks,
     )
