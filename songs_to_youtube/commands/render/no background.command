@@ -1,1 +1,1 @@
-ffmpeg -loglevel error -progress pipe:1 -y -r 1 -i "{coverArt}" -i "{song_path}" -r 24 -vf "setpts=N*{songDuration}/TB" -acodec {audioCodec} -vcodec libvpx-vp9 -lossless 1 "{fileOutput}"
+ffmpeg -loglevel error -progress pipe:1 -y -r 1 -i "{coverArt}" -i "{song_path}" -r 24 -vf "setpts=N*{songDuration}/TB,format=yuv420p|yuv422p|yuv440p|yuv444p|gbrp|yuv420p10le|yuv422p10le|yuv440p10le|yuv444p10le|gbrp10le|yuv420p12le|yuv422p12le|yuv440p12le|yuv444p12le|gbrp12le" -acodec {audioCodec} -vcodec libvpx-vp9 -lossless 1 "{fileOutput}"
